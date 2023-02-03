@@ -467,8 +467,8 @@ void PlainTable::syncTable()
       (tableName(), "", Table::Old,
        TableLock(TableLock::PermanentLocking),
        TSMOption(TSMOption::Buffer,0,0), False, 1);
-    PlainTable* tab = dynamic_cast<PlainTable*>(btab.get());
-    AlwaysAssert (tab, AipsError);
+    auto tab = std::dynamic_pointer_cast<PlainTable>(btab);
+    AlwaysAssert (tab.get() != nullptr, AipsError);
     TableAttr defaultAttr (tableName(), isWritable(), lockOptions());
     // Now check if all columns are the same.
     // Update the column keywords.
